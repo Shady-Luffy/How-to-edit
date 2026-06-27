@@ -1,0 +1,137 @@
+NOCTURNE TEMPLATE — HOW TO EDIT
+================================
+
+You don't need to know how to code to edit this. You just need a text
+editor (Notepad on Windows, TextEdit on Mac — set to "plain text" mode)
+and a little patience. Open the file called nocturne.html in your text
+editor, use Ctrl+F (or Cmd+F on Mac) to find the text below, and replace
+it with your own.
+
+DO NOT use Microsoft Word to edit this file — it will break the code.
+Use Notepad, TextEdit (plain text mode), or a free code editor like
+VS Code or Notepad++ if you want a nicer experience.
+
+--------------------------------------------------
+1. CHANGING THE RESTAURANT NAME
+--------------------------------------------------
+Search for: NOCT
+You'll find it in a few spots (top menu, footer). It's split into two
+parts like this: NOCT<span>·</span>URNE — just replace "NOCT" and
+"URNE" with your own name split however looks good, or remove the
+<span>·</span> dot if you don't want it.
+
+Also check the very top of the file for:
+<title>NOCTURNE — Late Night Tasting Counter</title>
+This is what shows up in the browser tab — update it too.
+
+--------------------------------------------------
+2. EDITING THE MAIN HEADLINE (HERO TEXT)
+--------------------------------------------------
+Search for: Dinner, after
+You'll find this:
+<h1 class="display">Dinner, after<br><em>everyone else closes.</em></h1>
+Replace the words between the tags with your own headline. Keep the
+<br> and <em></em> tags where they are — they control the line break
+and the gold italic styling.
+
+Just below it, search for: A nine-seat counter
+That's your subheading/description — replace with your own sentence.
+
+--------------------------------------------------
+3. EDITING THE "PHILOSOPHY" STORY SECTION
+--------------------------------------------------
+Search for: Built around the
+This section is your restaurant's story — why you exist, what makes
+you different. Replace the heading and the paragraph below it with
+your own story. This is the most important section to make personal,
+so take your time here.
+
+The three numbers below it (9 / 7 / 1AM) are example stats — search
+for stat-row to find them, and change the numbers/labels to whatever
+fits your place (e.g. "20 Years", "50 Dishes", "Family Owned").
+
+--------------------------------------------------
+4. ADDING / EDITING / REMOVING MENU ITEMS
+--------------------------------------------------
+Search for: menu-item
+Each dish looks like this:
+
+<div class="menu-item">
+  <div>
+    <div class="mi-name">Smoked Trout, Burnt Citrus</div>
+    <div class="mi-desc">Cold-smoked over cherry wood, charred yuzu, crème fraîche</div>
+  </div>
+  <div class="mi-price">$18</div>
+</div>
+
+TO EDIT a dish: just change the name, description, and price inside
+the quotes/tags above.
+
+TO ADD a dish: copy one whole block (from <div class="menu-item"> down
+to its closing </div>) and paste it right below another one in the
+same section. Then change the name/description/price.
+
+TO REMOVE a dish: delete the whole block, from <div class="menu-item">
+to its closing </div>.
+
+There are 3 menu sections (tabs): "To Open", "From the Fire", "To
+Finish". You can rename these tabs by searching for: menu-tab
+and changing the text inside each button, like:
+<button class="menu-tab active" data-course="open">To Open</button>
+Just change "To Open" to your own category name (e.g. "Starters").
+
+--------------------------------------------------
+5. CHANGING COLORS
+--------------------------------------------------
+Near the very top of the file, search for: --gold: #c9a227
+You'll see a list of colors that control the whole site:
+
+--bg: #0b0c0e        (main background — near-black)
+--text: #ede7dd       (main text color — warm white)
+--gold: #c9a227       (accent color — buttons, highlights)
+--gold-soft: #e3c25c  (lighter accent — headline highlight)
+--ember: #b6491f      (the orange ember-glow color)
+
+To change the accent color (the gold), just replace #c9a227 and
+#e3c25c with your own color codes. You can pick colors and get their
+codes from a free tool like https://coolors.co or by searching
+"color picker" in Google.
+
+--------------------------------------------------
+6. ADDING YOUR OWN PHOTOS
+--------------------------------------------------
+Right now the hero and gallery use colored backgrounds instead of real
+photos — this keeps the page looking finished even with no images.
+
+To add a photo to the hero, search for: .hero{
+Inside that style block, find this line:
+background:radial-gradient(...), radial-gradient(...), #0b0c0e;
+Replace it with:
+background:linear-gradient(rgba(11,12,14,0.6), rgba(11,12,14,0.6)), url('your-photo.jpg') center/cover;
+(Upload your photo into the same folder as the HTML file, and use its
+filename in place of 'your-photo.jpg'.)
+
+For the 4 gallery photos in the "Atmosphere" section, search for:
+.cell:nth-child(1) .tint
+You'll see 4 similar lines, one per photo. Replace each gradient with:
+background:url('your-photo.jpg') center/cover;
+
+Tip: darker, moodier photos will match the template's style best. Very
+bright photos may need a dark overlay (ask in any web design forum for
+"CSS dark overlay on background image" if you want help with this).
+
+--------------------------------------------------
+7. THE RESERVATION FORM
+--------------------------------------------------
+The form on the page doesn't send anywhere yet — it just shows a popup
+message. To actually receive reservation requests by email, you'll
+need a free form service like Formspree (formspree.io) — sign up,
+get your form endpoint, and replace the <form ...> tag's behavior
+following their setup instructions.
+
+--------------------------------------------------
+NEED HELP?
+--------------------------------------------------
+If you get stuck, you can paste any part of the code into ChatGPT or
+Claude and ask "how do I change this" — these tools are very good at
+explaining HTML/CSS edits step by step.
